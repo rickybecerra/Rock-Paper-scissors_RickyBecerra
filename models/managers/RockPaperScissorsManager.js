@@ -28,7 +28,7 @@ const RockPaperScissorsManager = () =>{
 
     function getWinner(player1, player2) {
         if (player1.choice === player2.choice) {
-            return createWinner(0, 'DRAW');
+            return createWinner(0, 'Draw');
         }
 
         if (
@@ -36,9 +36,9 @@ const RockPaperScissorsManager = () =>{
             (player1.choice === 'PAPER' && player2.choice === 'ROCK') ||
             (player1.choice === 'SCISSORS' && player2.choice === 'PAPER')
         ) {
-            return createWinner(1, "Player 1 wins");
+            return createWinner(1, "You win!");
         } else {
-            return createWinner(2, "Player 2 wins");
+            return createWinner(2, "You lose!");
         }
     }
 

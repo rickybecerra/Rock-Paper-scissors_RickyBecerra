@@ -14,6 +14,6 @@ describe('RockPaperScissorsManager', () => {
 
     //THEN
     expect(result.value).toBe(1);
-    expect(result.choice).toBe('Player 1 wins');
+    expect(result.choice).toBe('You win!');
   });
 });
