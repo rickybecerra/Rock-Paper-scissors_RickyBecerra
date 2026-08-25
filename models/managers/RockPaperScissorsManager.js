@@ -26,15 +26,15 @@ const RockPaperScissorsManager = () =>{
         return new RockPaperScissorsVO(value, winner);
     }
 
-    function getWinner(player1, player2) {
-        if (player1.choice === player2.choice) {
+    function getWinner(player, computer) {
+        if (player.choice === computer.choice) {
             return createWinner(0, 'Draw');
         }
 
         if (
-            (player1.choice === 'ROCK' && player2.choice === 'SCISSORS') ||
-            (player1.choice === 'PAPER' && player2.choice === 'ROCK') ||
-            (player1.choice === 'SCISSORS' && player2.choice === 'PAPER')
+            (player.choice === 'ROCK' && computer.choice === 'SCISSORS') ||
+            (player.choice === 'PAPER' && computer.choice === 'ROCK') ||
+            (player.choice === 'SCISSORS' && computer.choice === 'PAPER')
         ) {
             return createWinner(1, "You win!");
         } else {
