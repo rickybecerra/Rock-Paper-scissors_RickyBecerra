@@ -16,4 +16,21 @@ describe('RockPaperScissorsManager', () => {
     expect(result.winnerValue).toBe(1);
     expect(result.winnerText).toBe('You win!');
   });
+
+  test('Test that the generateRandomChoice function generates all three possible choices', () => {
+    //GIVEN
+    const manager = RockPaperScissorsManager();
+    const choices = new Set();
+
+    //WHEN
+    for (let i = 0; i < 20; i++) {
+      const choice = manager.generateRandomChoice();
+      choices.add(choice.choice);
+    }
+
+    //THEN
+    expect(choices.has('ROCK')).toBe(true);
+    expect(choices.has('PAPER')).toBe(true);
+    expect(choices.has('SCISSORS')).toBe(true);
+  });
 });
