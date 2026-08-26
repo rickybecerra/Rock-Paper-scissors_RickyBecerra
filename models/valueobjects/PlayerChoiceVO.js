@@ -1,4 +1,4 @@
-class RockPaperScissorsVO {
+class PlayerChoiceVO {
   constructor(value, choice) {
     this.value = value;
     this.choice = choice;
@@ -6,4 +6,4 @@ class RockPaperScissorsVO {
   }
 }
 
-module.exports = RockPaperScissorsVO;
+module.exports = PlayerChoiceVO;

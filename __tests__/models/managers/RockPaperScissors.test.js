@@ -1,4 +1,4 @@
-const RockPaperScissorsVO = require('../../../models/valueobjects/RockPaperScissorsVO');
+const PlayerChoiceVO = require('../../../models/valueobjects/PlayerChoiceVO');
 const RockPaperScissorsManager = require('../../../models/managers/RockPaperScissorsManager');
 
 describe('RockPaperScissorsManager', () => {
@@ -6,14 +6,14 @@ describe('RockPaperScissorsManager', () => {
 
     //GIVEN
     const manager = RockPaperScissorsManager();
-    const player = manager.getSelection(0); // ROCK
-    const computer = manager.getSelection(2); // SCISSORS
+    const player = manager.selection(0); // ROCK
+    const computer = manager.selection(2); // SCISSORS
 
     //WHEN
     const result = manager.getWinner(player, computer);
 
     //THEN
-    expect(result.value).toBe(1);
-    expect(result.choice).toBe('You win!');
+    expect(result.winnerValue).toBe(1);
+    expect(result.winnerText).toBe('You win!');
   });
 });

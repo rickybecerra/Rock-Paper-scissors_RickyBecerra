@@ -4,49 +4,49 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import useRockPaperScissorsWinner from '../hooks/useRockPaperScissorsWinner';
 
 const RockPaperScissorsScreen = () => {
-  const { determineWinner, playerScore, computerScore, winner } = useRockPaperScissorsWinner();
+  const { playRound, playerScore, computerScore, winnerText } = useRockPaperScissorsWinner();
   return (
     <SafeAreaView style={styles.container}>
 
-      <Text style={styles.winner}>{winner?.choice}</Text>
+      <Text style={styles.winner}>{winnerText}</Text>
 
-<View style={styles.scoreBoard}>
-  <View style={styles.scoreColumn}>
-    <Text style={styles.label}>Player</Text>
-    <TextInput
-      value={playerScore.toString()}
-      editable={false}
-      selectTextOnFocus={false}
-      style={styles.input}
-    />
-  </View>
+      <View style={styles.scoreBoard}>
+        <View style={styles.scoreColumn}>
+          <Text style={styles.label}>Player</Text>
+          <TextInput
+            value={playerScore.toString()}
+            editable={false}
+            selectTextOnFocus={false}
+            style={styles.input}
+          />
+        </View>
 
-  <View style={styles.scoreColumn}>
-    <Text style={styles.label}>Computer</Text>
-    <TextInput
-      value={computerScore.toString()}
-      editable={false}
-      selectTextOnFocus={false}
-      style={styles.input}
-    />
-  </View>
-</View>
+        <View style={styles.scoreColumn}>
+          <Text style={styles.label}>Computer</Text>
+          <TextInput
+            value={computerScore.toString()}
+            editable={false}
+            selectTextOnFocus={false}
+            style={styles.input}
+          />
+        </View>
+      </View>
 
 
       <Text style={styles.title}>Choose:</Text>
 
       <View style={styles.options}>
-        <Pressable style={styles.option} onPress={() => determineWinner(0)}>
+        <Pressable style={styles.option} onPress={() => playRound(0)}>
           <Image source={require('../assets/rock.png')} style={styles.image} />
           <Text>Rock</Text>
         </Pressable>
 
-        <Pressable style={styles.option} onPress={() => determineWinner(1)}>
+        <Pressable style={styles.option} onPress={() => playRound(1)}>
           <Image source={require('../assets/paper.png')} style={styles.image} />
           <Text>Paper</Text>
         </Pressable>
 
-        <Pressable style={styles.option} onPress={() => determineWinner(2)}>
+        <Pressable style={styles.option} onPress={() => playRound(2)}>
           <Image source={require('../assets/scissors.png')} style={styles.image} />
           <Text>Scissors</Text>
         </Pressable>

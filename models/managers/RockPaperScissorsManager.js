@@ -1,29 +1,31 @@
-const RockPaperScissorsVO = require('../valueobjects/RockPaperScissorsVO');
+const PlayerChoiceVO = require('../valueobjects/PlayerChoiceVO');
+const GameResultVO = require('../valueobjects/GameResultVO');
+const ScoreVO = require('../valueobjects/ScoreVO');
 
 const RockPaperScissorsManager = () =>{
-    function getRandomChoice() {
+    function generateRandomChoice() {
         const randomIndex = Math.floor(Math.random() * 3);
-        return getSelection(randomIndex);
+        return selection(randomIndex);
     }
 
-    function getSelection(value) {
+    function selection(value) {
         if (value >= 0 && value <= 2){
             if (value === 0){
-                return new RockPaperScissorsVO(value, 'ROCK');
+                return new PlayerChoiceVO(value, 'ROCK');
             }
             else if(value === 1){
-                return new RockPaperScissorsVO(value, 'PAPER');
+                return new PlayerChoiceVO(value, 'PAPER');
             }
             else 
-                return new RockPaperScissorsVO(value, 'SCISSORS');
+                return new PlayerChoiceVO(value, 'SCISSORS');
         }
         else
-            return ('there is a problem in the random number function')
-
+            return null;
+        //throw new Error('Invalid selection index');
     }
 
-    function createWinner(value, winner) {
-        return new RockPaperScissorsVO(value, winner);
+    function createWinner(winnerValue, winnerText) {
+        return new GameResultVO(winnerValue, winnerText);
     }
 
     function getWinner(player, computer) {
@@ -42,7 +44,31 @@ const RockPaperScissorsManager = () =>{
         }
     }
 
-    return { getWinner, getRandomChoice, getSelection };
+    function updateScore(playerScore, computerScore, result) {
+        if (result.winnerValue === 1) {
+            playerScore++;
+        } else if (result.winnerValue === 2) {
+            computerScore++;
+        }
+        return new ScoreVO(playerScore, computerScore);
+    }
+    function playRound(valueSelectedByUser, playerScore, computerScore) {
+    const player = selection(valueSelectedByUser);
+    const computer = generateRandomChoice();
+    const result = getWinner(player, computer);
+    const scores = updateScore(playerScore, computerScore, result);
+
+    return { player, 
+        computer, 
+        result, 
+        scores };
+  }
+
+    return { getWinner, 
+        generateRandomChoice, 
+        selection, 
+        updateScore, 
+        playRound };
 };
 
 module.exports = RockPaperScissorsManager;
