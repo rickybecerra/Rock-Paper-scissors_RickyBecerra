@@ -56,16 +56,16 @@ The choices are represented with numeric values:
 sequenceDiagram
     actor User
     participant Screen as RockPaperScissorsScreen
-    participant Hook as useRockPaperScissorsWinner
+    participant Hook as useRockPaperScissorsPlayRound
     participant Manager as RockPaperScissorsManager
     participant Choice as PlayerChoiceVO
     participant Result as GameResultVO
     participant Score as ScoreVO
 
     User->>Screen: presses Rock, Paper, or Scissors image
-    Screen->>Hook: playRound(selectedValue)
-    Hook->>Manager: playRound(selectedValue, playerScore, computerScore)
-    Manager->>Manager: selection(selectedValue)
+    Screen->>Hook: onPlayRound(selectedValueByUser)
+    Hook->>Manager: playRound(selectedValueByUser, playerScore, computerScore)
+    Manager->>Manager: selection(selectedValueByUser)
     Manager->>Choice: create player choice
     Manager->>Manager: generateRandomChoice()
     Manager->>Choice: create computer choice

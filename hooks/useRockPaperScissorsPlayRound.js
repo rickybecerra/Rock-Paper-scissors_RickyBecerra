@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import RockPaperScissorsManager from '../models/managers/RockPaperScissorsManager';
 
-const useRockPaperScissorsWinner = () => {
+const useRockPaperScissorsPlayRound = () => {
     const [playerScore, setPlayerScore] = useState(0);
     const [computerScore, setComputerScore] = useState(0);
     const [winnerText, setWinnerText] = useState('');
     const manager = RockPaperScissorsManager();
     
-    function playRound(valueSelectedByUser) {
+    function onPlayRound(valueSelectedByUser) {
     const round = manager.playRound(valueSelectedByUser,playerScore,computerScore);
 
     setWinnerText(round.result.winnerText);
@@ -18,9 +18,9 @@ const useRockPaperScissorsWinner = () => {
     return { playerScore, 
         computerScore, 
         winnerText, 
-        playRound };
+        onPlayRound };
 };
 
-export default useRockPaperScissorsWinner;
+export default useRockPaperScissorsPlayRound;
 
 

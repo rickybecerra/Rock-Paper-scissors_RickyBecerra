@@ -1,10 +1,10 @@
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View, TextInput} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import useRockPaperScissorsWinner from '../hooks/useRockPaperScissorsWinner';
+import useRockPaperScissorsPlayRound from '../hooks/useRockPaperScissorsPlayRound';
 
 const RockPaperScissorsScreen = () => {
-  const { playRound, playerScore, computerScore, winnerText } = useRockPaperScissorsWinner();
+  const { onPlayRound, playerScore, computerScore, winnerText } = useRockPaperScissorsPlayRound();
   return (
     <SafeAreaView style={styles.container}>
 
@@ -36,17 +36,17 @@ const RockPaperScissorsScreen = () => {
       <Text style={styles.title}>Choose:</Text>
 
       <View style={styles.options}>
-        <Pressable style={styles.option} onPress={() => playRound(0)}>
+        <Pressable style={styles.option} onPress={() => onPlayRound(0)}>
           <Image source={require('../assets/rock.png')} style={styles.image} />
           <Text>Rock</Text>
         </Pressable>
 
-        <Pressable style={styles.option} onPress={() => playRound(1)}>
+        <Pressable style={styles.option} onPress={() => onPlayRound(1)}>
           <Image source={require('../assets/paper.png')} style={styles.image} />
           <Text>Paper</Text>
         </Pressable>
 
-        <Pressable style={styles.option} onPress={() => playRound(2)}>
+        <Pressable style={styles.option} onPress={() => onPlayRound(2)}>
           <Image source={require('../assets/scissors.png')} style={styles.image} />
           <Text>Scissors</Text>
         </Pressable>
