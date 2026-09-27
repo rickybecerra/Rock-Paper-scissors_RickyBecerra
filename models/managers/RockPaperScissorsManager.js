@@ -53,10 +53,10 @@ const RockPaperScissorsManager = () =>{
         return new ScoreVO(playerScore, computerScore);
     }
     function playRound(valueSelectedByUser, playerScore, computerScore) {
-    const player = selection(valueSelectedByUser);
-    const computer = generateRandomChoice();
-    const result = getWinner(player, computer);
-    const scores = updateScore(playerScore, computerScore, result);
+        const player = selection(valueSelectedByUser);
+        const computer = generateRandomChoice();
+        const result = getWinner(player, computer);
+        const scores = updateScore(playerScore, computerScore, result);
 
     return { player, 
         computer, 
